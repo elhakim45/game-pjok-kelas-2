@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Game PJOK Kelas 2 — latihan gerak manipulatif, kombinasi gerak, aturan dan sportivitas untuk persiapan ujian.">
+<meta name="theme-color" content="#1d9e57">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231d9e57'/%3E%3Cpolygon points='50,18 82,78 18,78' fill='%23fff'/%3E%3Ccircle cx='50' cy='62' r='7' fill='%231d9e57'/%3E%3C/svg%3E">
+<title>Game PJOK Kelas 2</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#fff7e8; --surface:#ffffff; --ink:#2b2118; --ink-soft:#6b5a44;
+  --line:#f0ddba; --orange:#1d9e57; --orange-deep:#0f7a3e; --green:#1d9e57;
+  --green-deep:#0f7a3e; --green-soft:#dff5e6; --blue:#1f6fd6; --blue-soft:#e2eefc;
+  --red:#d63a2f; --red-soft:#fde7e3; --yellow:#ffc531; --purple:#7c4dff;
+  --radius:18px; --shadow:0 2px 4px rgba(90,50,0,.08),0 10px 28px -14px rgba(90,50,0,.25);
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5}
+button{font:inherit;cursor:pointer;min-height:48px}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px 40px}
+header.top{display:flex;align-items:center;gap:10px;padding:16px 0 4px}
+.mascot{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#fff;border:3px solid var(--orange);display:flex;align-items:center;justify-content:center;font-size:34px}
+header.top h1{font-size:1.25rem;line-height:1.2;margin:0}
+header.top p{margin:2px 0 0;color:var(--ink-soft);font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-top:14px}
+h2{font-size:1.15rem;margin:0 0 6px}
+.sub{color:var(--ink-soft);font-size:.93rem;margin:0 0 10px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px 16px;font-weight:800;font-size:1.02rem;color:#fff;background:var(--orange);box-shadow:0 4px 0 var(--orange-deep)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--orange-deep)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 var(--green-deep)}
+.btn.green:active{box-shadow:0 2px 0 var(--green-deep)}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 #1553a3}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.small{width:auto;display:inline-block;padding:9px 16px;min-height:44px;font-size:.95rem}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1}
+/* level cards */
+.level{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:14px;margin-top:10px;box-shadow:var(--shadow)}
+.level .ico{width:58px;height:58px;flex:0 0 58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff}
+.level b{font-size:1.05rem;display:block}
+.level span{color:var(--ink-soft);font-size:.88rem}
+.level .best{margin-left:auto;flex:0 0 auto;text-align:right;font-size:.82rem;color:var(--ink-soft)}
+.level .best b{display:block;color:var(--orange-deep);font-size:1rem}
+.level.locked{opacity:.6}
+/* progress / play */
+.topbar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.iconbtn{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:800}
+.progress{flex:1;height:16px;background:#efe3c8;border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .3s}
+.pill{background:var(--green);color:#fff;font-weight:800;border-radius:999px;padding:7px 13px;font-size:.9rem;white-space:nowrap}
+.scorebar{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:700}
+.chip.streak{border-color:#ffb36b;color:#c25e00}
+.qvisual{background:#fff8ea;border:2px dashed #f2d9a4;border-radius:16px;padding:14px;margin:12px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.qvisual svg{max-width:100%;height:auto}
+.qlabel{background:#6b4a1f;color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
+.qtext{font-size:1.28rem;font-weight:800;line-height:1.35;text-align:center;margin:10px 0 4px}
+.qhint{text-align:center;color:var(--ink-soft);font-size:.9rem;margin:0 0 6px}
+/* PILIHAN JAWABAN: hanya teks — tanpa gambar/emoji di tombol */
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:1.08rem;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+.opt .huruf{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#f3e8d2;color:#7a5a22;display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.correct{background:var(--green-soft);border-color:var(--green)}
+.opt.correct .huruf{background:var(--green);color:#fff}
+.opt.wrong{background:var(--red-soft);border-color:var(--red)}
+.opt.wrong .huruf{background:var(--red);color:#fff}
+.opt:disabled{opacity:1}
+.opt.dim{opacity:.45}
+.feedback{border-radius:16px;padding:14px;margin-top:14px;text-align:left}
+.feedback.ok{background:var(--green-soft);border:2px solid var(--green)}
+.feedback.no{background:var(--red-soft);border:2px solid var(--red)}
+.feedback b{font-size:1.1rem}
+.feedback p{margin:6px 0 0}
+/* denah */
+.denah{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.denah .cell{background:#eaf7e4;border:2px solid #9ecf8a;border-radius:12px;padding:8px 4px;text-align:center;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.denah .cell svg{width:52px;height:52px}
+.denah .cell span{font-size:.78rem;font-weight:700;line-height:1.15}
+.denah .cell.hl{border-color:var(--orange);background:#fff1d6;box-shadow:0 0 0 3px #ffd08a}
+.denah .cell .ini{background:var(--orange);color:#fff;font-size:.68rem;border-radius:999px;padding:2px 8px;font-weight:800}
+.denah-cap{font-size:.88rem;font-weight:700;color:var(--ink-soft);text-align:center}
+.jalan{grid-column:1/4;background:#d9d9d9;border-radius:8px;text-align:center;font-weight:800;font-size:.85rem;padding:5px;color:#555}
+/* grid bernomor */
+.numgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.numgrid .cell{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center;position:relative;min-height:84px;display:flex;align-items:center;justify-content:center}
+.numgrid .cell svg{width:52px;height:52px}
+.numgrid .no{position:absolute;top:4px;left:6px;background:var(--ink);color:#fff;border-radius:50%;width:22px;height:22px;font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* pola */
+.pattern{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pattern .pitem{width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.pattern .pitem svg{width:52px;height:52px}
+.pattern .qmark{width:56px;height:56px;border:3px dashed var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;color:var(--orange-deep)}
+.dot{width:46px;height:46px;border-radius:50%;border:3px solid rgba(0,0,0,.15)}
+/* tabel */
+table.ciri{border-collapse:collapse;width:100%;font-size:.95rem}
+table.ciri th,table.ciri td{border:2px solid #d8c49a;padding:8px;text-align:center}
+table.ciri th{background:#f7ecd4}
+table.ciri .tanya{background:#fff1d6;font-size:1.3rem;font-weight:800;color:var(--orange-deep)}
+/* scene posisi */
+.scene{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
+.scene .srow{display:flex;align-items:center;justify-content:center;gap:18px}
+.scene svg{width:84px;height:84px}
+.scene .arrow{font-size:1.6rem;font-weight:800;color:var(--blue)}
+.scene .cap{font-size:.9rem;font-weight:700}
+/* belajar */
+.flip{perspective:800px;width:100%;margin-top:10px}
+.flip-in{position:relative;min-height:170px;transform-style:preserve-3d;transition:transform .5s}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--blue-soft);justify-content:flex-start;text-align:left}
+.face svg{width:74px;height:74px}
+.face b{font-size:1.05rem}
+.face small{color:var(--ink-soft)}
+/* hasil */
+.result{text-align:center}
+.stars{font-size:2.6rem;letter-spacing:6px;margin:6px 0}
+.bigscore{font-size:2rem;font-weight:800;color:var(--orange-deep)}
+.hidden{display:none!important}
+footer{margin-top:26px;text-align:center;color:var(--ink-soft);font-size:.82rem}
+footer button{border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;min-height:32px}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#confetti i{position:absolute;top:-14px;width:10px;height:16px;opacity:.95;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.update-banner{background:var(--blue-soft);border:2px solid var(--blue);border-radius:14px;padding:12px;margin-top:12px;font-weight:700}
+@media (max-width:380px){.qtext{font-size:1.15rem}.opt{font-size:1rem;padding:12px}}
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<div class="wrap">
+<header class="top">
+  <div class="mascot" aria-hidden="true">🦅</div>
+  <div><h1>Game PJOK Kelas 2</h1><p>Si Garuda menemani latihan persiapan ujian — gerak manipulatif, kombinasi gerak, aturan, dan sportivitas.</p></div>
+</header>
+<div id="updateBanner" class="update-banner hidden"></div>
+<main id="app"></main>
+<footer>
+  <div>Game PJOK Kelas 2 • v<span id="ver">1.0.0</span> • Soal dari Kisi-Kisi PJOK SAS I Kelas II</div>
+  <div><button id="checkUpdate" type="button">Periksa Pembaruan</button> • <span id="updStatus"></span></div>
+</footer>
+</div>
+<script>
+"use strict";
+const APP_VERSION="1.0.0";
+const REPO="elhakim45/game-pjok-kelas-2";
+document.getElementById("ver").textContent=APP_VERSION;
+</script>
+<script>
+/* ===== Gambar SVG — setiap gambar harus cocok dengan label & pernyataan soal ===== */
+function S(inner){return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img">'+inner+'</svg>';}
+const ART={
+soccer:()=>S('<circle cx="60" cy="60" r="44" fill="#fff" stroke="#333" stroke-width="3"/><polygon points="60,42 76,54 70,74 50,74 44,54" fill="#333"/><path d="M60 42 L60 20 M76 54 L96 48 M70 74 L82 92 M50 74 L38 92 M44 54 L24 48" stroke="#333" stroke-width="3"/>'),
+handball:()=>S('<circle cx="60" cy="48" r="34" fill="#ff8a00" stroke="#a34d00" stroke-width="3"/><path d="M30 40 Q60 62 90 40 M36 62 Q60 78 84 62" stroke="#fff" stroke-width="3" fill="none"/><path d="M38 96 Q44 78 52 84 Q58 92 66 84 Q74 78 82 96 Q60 108 38 96" fill="#f2c89b" stroke="#a34d2d" stroke-width="2"/>'),
+racket:()=>S('<ellipse cx="46" cy="44" rx="26" ry="34" fill="none" stroke="#7c4dff" stroke-width="5"/><path d="M28 30 L64 58 M64 30 L28 58 M46 12 L46 76 M22 44 L70 44" stroke="#7c4dff" stroke-width="2"/><path d="M46 78 L46 106" stroke="#6b4423" stroke-width="8" stroke-linecap="round"/><path d="M88 84 L104 68 L110 76 L96 92 Z" fill="#fff" stroke="#1553a3" stroke-width="2"/><path d="M104 68 L98 62 M110 76 L116 70" stroke="#1553a3" stroke-width="2"/>'),
+kasti:()=>S('<rect x="52" y="14" width="16" height="66" rx="8" fill="#e8a34d" stroke="#8a6100" stroke-width="3" transform="rotate(35 60 47)"/><circle cx="88" cy="92" r="16" fill="#fff" stroke="#d63a2f" stroke-width="3"/><path d="M76 86 Q88 96 100 86" stroke="#d63a2f" stroke-width="2" fill="none"/>'),
+throw:()=>S('<circle cx="34" cy="34" r="14" fill="#fff" stroke="#333" stroke-width="3"/><polygon points="34,26 39,32 36,40 32,40 29,32" fill="#333"/><path d="M20 60 Q60 40 96 56" stroke="#1f6fd6" stroke-width="3" stroke-dasharray="6 5" fill="none"/><circle cx="98" cy="58" r="5" fill="#1f6fd6"/><path d="M14 66 Q30 56 44 66 L40 84 L18 84 Z" fill="#2f9e57"/><circle cx="30" cy="46" r="8" fill="#f2c89b"/>'),
+target:()=>S('<circle cx="60" cy="60" r="44" fill="#fff" stroke="#d63a2f" stroke-width="3"/><circle cx="60" cy="60" r="32" fill="#fff" stroke="#d63a2f" stroke-width="3"/><circle cx="60" cy="60" r="20" fill="#d63a2f"/><circle cx="60" cy="60" r="9" fill="#ffc531" stroke="#b8860b" stroke-width="2"/>'),
+kick:()=>S('<circle cx="86" cy="86" r="20" fill="#fff" stroke="#333" stroke-width="3"/><polygon points="86,78 92,84 90,92 82,92 80,84" fill="#333"/><path d="M18 92 L52 92 L58 74 L44 66 L30 76 Z" fill="#d63a2f" stroke="#8a2a2a" stroke-width="2"/><path d="M52 92 L62 78" stroke="#fff" stroke-width="4"/>'),
+dribble:()=>S('<circle cx="60" cy="52" r="24" fill="#fff" stroke="#333" stroke-width="3"/><polygon points="60,42 69,49 66,61 54,61 51,49" fill="#333"/><path d="M20 96 L52 96 L58 80 L44 72 L30 82 Z" fill="#1f6fd6" stroke="#1553a3" stroke-width="2"/><path d="M84 30 Q92 52 84 74 M96 30 Q104 52 96 74" stroke="#1d9e57" stroke-width="3" fill="none"/>'),
+warmup:()=>S('<circle cx="60" cy="26" r="12" fill="#f2c89b" stroke="#a34d2d" stroke-width="2"/><path d="M60 40 L60 78 M60 52 L34 34 M60 52 L86 34 M60 78 L44 106 M60 78 L76 106" stroke="#1d9e57" stroke-width="7" stroke-linecap="round"/><path d="M34 34 L28 26 M86 34 L92 26" stroke="#1d9e57" stroke-width="5" stroke-linecap="round"/>'),
+bottle:()=>S('<rect x="48" y="14" width="24" height="12" rx="3" fill="#1f6fd6"/><rect x="44" y="26" width="32" height="78" rx="10" fill="#bfe3ff" stroke="#1553a3" stroke-width="3"/><rect x="44" y="52" width="32" height="22" fill="#fff"/><text x="60" y="68" font-size="11" font-weight="800" text-anchor="middle" fill="#1f6fd6">AIR</text>'),
+clothes:()=>S('<path d="M34 22 L50 14 L70 14 L86 22 L96 38 L80 46 L80 74 L40 74 L40 46 L24 38 Z" fill="#ff8a00" stroke="#a34d00" stroke-width="3" stroke-linejoin="round"/><path d="M40 74 L80 74 L78 96 L42 96 Z" fill="#1f6fd6" stroke="#1553a3" stroke-width="3"/><path d="M52 100 L74 100 L78 110 L48 110 Z" fill="#fff" stroke="#333" stroke-width="2"/>'),
+whistle:()=>S('<path d="M22 62 Q22 40 46 40 L78 40 Q96 40 96 58 Q96 76 78 76 L64 76 L50 96 L40 96 L48 76 L46 76 Q22 76 22 62" fill="#dfe8f2" stroke="#5a6b7a" stroke-width="3"/><circle cx="76" cy="58" r="9" fill="#fff" stroke="#5a6b7a" stroke-width="3"/><path d="M22 62 L14 62" stroke="#5a6b7a" stroke-width="4" stroke-linecap="round"/>'),
+handshake:()=>S('<path d="M14 66 L46 66 L52 58 L68 58 L74 66 L106 66 L106 82 L74 82 L66 90 L54 90 L46 82 L14 82 Z" fill="#f2c89b" stroke="#a34d2d" stroke-width="2"/><path d="M52 58 L66 74 M60 58 L74 74" stroke="#a34d2d" stroke-width="2"/><path d="M14 66 L6 58 M106 66 L114 58" stroke="#2f9e57" stroke-width="5" stroke-linecap="round"/>'),
+keeper:()=>S('<path d="M14 18 L14 104 M106 18 L106 104 M14 18 L106 18" stroke="#fff" stroke-width="6" fill="none"/><path d="M14 30 L106 30 M14 46 L106 46 M14 62 L106 62 M14 78 L106 78 M14 94 L106 94" stroke="#fff" stroke-width="2" opacity=".7"/><circle cx="60" cy="58" r="14" fill="#f2c89b" stroke="#a34d2d" stroke-width="2"/><path d="M60 72 L60 100 M60 80 L40 92 M60 80 L80 92" stroke="#1f6fd6" stroke-width="7" stroke-linecap="round"/><circle cx="38" cy="52" r="8" fill="#fff" stroke="#1553a3" stroke-width="2"/><circle cx="82" cy="52" r="8" fill="#fff" stroke="#1553a3" stroke-width="2"/>'),
+suit:()=>S('<circle cx="30" cy="46" r="20" fill="#ffe1a8" stroke="#8a6100" stroke-width="3"/><text x="30" y="55" font-size="24" text-anchor="middle">✊</text><circle cx="90" cy="46" r="20" fill="#e2eefc" stroke="#1553a3" stroke-width="3"/><text x="90" y="55" font-size="24" text-anchor="middle">✋</text><circle cx="60" cy="88" r="20" fill="#dff5e6" stroke="#0f7a3e" stroke-width="3"/><text x="60" y="97" font-size="24" text-anchor="middle">✌️</text>'),
+trophy:()=>S('<path d="M44 22 L76 22 L72 52 Q72 66 60 66 Q48 66 48 52 Z" fill="#ffc531" stroke="#b8860b" stroke-width="3"/><path d="M44 28 L30 28 Q28 44 44 46 M76 28 L90 28 Q92 44 76 46" fill="none" stroke="#b8860b" stroke-width="4"/><path d="M54 66 L66 66 L68 78 L52 78 Z" fill="#b8860b"/><rect x="44" y="78" width="32" height="10" rx="3" fill="#8a6100"/><path d="M60 32 L62 38 L68 38 L63 42 L65 48 L60 44 L55 48 L57 42 L52 38 L58 38 Z" fill="#fff"/>'),
+medal:()=>S('<path d="M42 12 L54 30 L66 12" fill="none" stroke="#d63a2f" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="70" r="32" fill="#ffc531" stroke="#b8860b" stroke-width="4"/><path d="M60 50 L65 62 L77 62 L67 70 L71 82 L60 74 L49 82 L53 70 L43 62 L55 62 Z" fill="#fff"/>'),
+redcard:()=>S('<rect x="38" y="12" width="44" height="66" rx="6" fill="#d63a2f" stroke="#8a2a2a" stroke-width="3"/><path d="M50 84 L60 96 L70 84" fill="#f2c89b" stroke="#a34d2d" stroke-width="2"/><circle cx="60" cy="104" r="7" fill="#f2c89b" stroke="#a34d2d" stroke-width="2"/>'),
+goal:()=>S('<path d="M14 20 L14 100 M106 20 L106 100 M14 20 L106 20" stroke="#fff" stroke-width="6" fill="none"/><path d="M14 34 L106 34 M14 50 L106 50 M14 66 L106 66 M14 82 L106 82" stroke="#fff" stroke-width="2" opacity=".7"/><circle cx="60" cy="86" r="16" fill="#fff" stroke="#333" stroke-width="3"/><polygon points="60,79 67,84 65,92 55,92 53,84" fill="#333"/>'),
+catch:()=>S('<circle cx="60" cy="34" r="20" fill="#fff" stroke="#333" stroke-width="3"/><polygon points="60,26 67,32 65,41 55,41 53,32" fill="#333"/><path d="M30 92 Q36 72 48 80 Q54 88 60 80 Q66 72 72 80 Q84 72 90 92 Q60 106 30 92" fill="#f2c89b" stroke="#a34d2d" stroke-width="2"/>'),
+runthrow:()=>S('<circle cx="44" cy="26" r="11" fill="#f2c89b" stroke="#a34d2d" stroke-width="2"/><path d="M44 40 L40 72 M44 40 L58 52 L74 44 M44 52 L28 62 M40 72 L28 100 M40 72 L58 94" stroke="#d63a2f" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="82" cy="40" r="12" fill="#fff" stroke="#333" stroke-width="2"/><polygon points="82,35 86,39 85,44 79,44 78,39" fill="#333"/>')
+};
+function art(k){return ART[k]?ART[k]():"";}
+</script>
+<script>
+/* ===== Bank soal — setia pada KISI-KISI PJOK SAS I Kelas II =====
+   ATURAN: pilihan jawaban HANYA kata (teks). Tidak ada gambar/emoji di tombol jawaban.
+   Gambar hanya di area soal (konteks), bukan di jawaban.
+   Jenis soal: "pg" (pilihan ganda), "isian" (pilih kata yang tepat dari bank kata),
+   "uraian" (pilih kalimat yang paling tepat, lalu tampil jawaban model). */
+const LEVELS=[
+ {id:"manip", name:"Gerak Manipulatif", icon:"🤾", color:"#1d9e57", desc:"Melempar, menangkap, memukul, menendang, menggiring."},
+ {id:"kombi", name:"Kombinasi Gerak & Permainan", icon:"🏃", color:"#ff8a00", desc:"Gabungan gerak dasar dan permainan bola."},
+ {id:"aturan", name:"Aturan & Sportivitas", icon:"🤝", color:"#1f6fd6", desc:"Aturan permainan, jujur, dan menghormati teman."},
+ {id:"sehat", name:"Sehat Berolahraga", icon:"💧", color:"#0ea5b7", desc:"Pemanasan, air putih, dan pakaian olahraga."},
+ {id:"ujian", name:"Ujian Campuran", icon:"⭐", color:"#7c4dff", desc:"12 soal acak dari semua level. Siap ujian?"}
+];
+const Q={
+manip:[
+ {id:"m1", k:"pg", q:"Gerak yang dilakukan dengan menggunakan alat disebut gerak ...", v:{t:"art",k:"racket",label:"Memukul bola dengan raket"}, o:["Manipulatif","Lokomotor","Nonlokomotor"], a:0, e:"Gerak manipulatif adalah gerak yang dilakukan dengan menggunakan alat, misalnya memukul bola dengan raket."},
+ {id:"m2", k:"pg", q:"Manakah berikut ini yang termasuk gerakan manipulatif?", v:{t:"art",k:"throw",label:"Melempar bola"}, o:["Melempar bola","Berlari","Melompat"], a:0, e:"Melempar bola adalah gerak manipulatif karena menggunakan alat, yaitu bola."},
+ {id:"m3", k:"pg", q:"Contoh variasi gerakan manipulatif adalah ...", v:{t:"art",k:"kick",label:"Menendang bola"}, o:["Melempar bola ke sasaran","Duduk diam","Tidur siang"], a:0, e:"Melempar bola ke sasaran adalah contoh variasi gerak manipulatif."},
+ {id:"m4", k:"pg", q:"Permainan berikut yang termasuk permainan manipulatif adalah ...", v:{t:"art",k:"kasti",label:"Permainan kasti"}, o:["Kasti","Ular tangga","Menyanyi"], a:0, e:"Kasti termasuk permainan manipulatif karena pemainnya melempar, menangkap, dan memukul bola."},
+ {id:"m5", k:"pg", q:"Saat memukul bola, bagian otot yang paling banyak bekerja adalah ...", v:{t:"art",k:"racket",label:"Memukul bola dengan raket"}, o:["Otot lengan","Otot kaki","Otot perut"], a:0, e:"Saat memukul bola, otot lengan yang paling banyak bekerja."},
+ {id:"m6", k:"pg", q:"Saat melempar bola, arah pandangan kita sebaiknya ke ...", v:{t:"art2",k1:"throw",k2:"target",l1:"Melempar",l2:"Sasaran"}, o:["Arah sasaran","Ke bawah","Ke belakang"], a:0, e:"Saat melempar bola, pandangan mengarah ke sasaran supaya lemparan tepat."},
+ {id:"m7", k:"pg", q:"Perhatikan gambar berikut! Gambar di atas menunjukkan permainan ...", v:{t:"art",k:"goal",label:"Gawang sepak bola"}, o:["Sepak bola","Bola voli","Bulutangkis"], a:0, e:"Gambar itu menunjukkan gawang dan bola sepak, jadi permainannya sepak bola."},
+ {id:"m8", k:"pg", q:"Alat yang digunakan untuk bermain sepak bola adalah ...", v:{t:"art",k:"soccer",label:"Bola sepak"}, o:["Bola sepak","Raket","Tongkat"], a:0, e:"Bermain sepak bola memakai bola sepak."},
+ {id:"m9", k:"pg", q:"Saat menendang bola, bagian otot yang paling banyak bekerja adalah ...", v:{t:"art",k:"kick",label:"Menendang bola"}, o:["Otot kaki","Otot lengan","Otot leher"], a:0, e:"Saat menendang bola, otot kaki yang paling banyak bekerja."},
+ {id:"m10", k:"pg", q:"Gerakan yang dilakukan saat bermain bola tangan adalah ...", v:{t:"art",k:"handball",label:"Bola tangan"}, o:["Melempar dan menangkap bola","Menendang bola","Memukul bola dengan raket"], a:0, e:"Bola tangan dimainkan dengan melempar dan menangkap bola memakai tangan."}
+],
+kombi:[
+ {id:"k1", k:"pg", q:"Kombinasi gerak adalah ...", v:{t:"art",k:"runthrow",label:"Berlari lalu melempar"}, o:["Gabungan dua gerak dasar atau lebih","Satu gerak saja","Gerak tanpa alat"], a:0, e:"Kombinasi gerak adalah gabungan dua gerak dasar atau lebih, misalnya berlari lalu melempar bola."},
+ {id:"k2", k:"pg", q:"Manfaat bermain bola tangan adalah ...", v:{t:"art",k:"handball",label:"Bola tangan"}, o:["Melatih kerja sama dan ketangkasan tangan","Membuat badan lemas","Membuat kita cepat lelah"], a:0, e:"Bermain bola tangan melatih kerja sama dan ketangkasan tangan."},
+ {id:"k3", k:"pg", q:"Manfaat berlatih kombinasi gerak adalah ...", v:{t:"art",k:"runthrow",label:"Berlari lalu melempar"}, o:["Badan jadi terampil dan sehat","Badan jadi kaku","Cepat lelah dan malas"], a:0, e:"Berlatih kombinasi gerak membuat badan jadi terampil dan sehat."},
+ {id:"k4", k:"pg", q:"Manfaat permainan suit adalah ...", v:{t:"art",k:"suit",label:"Suit: gunting, batu, kertas"}, o:["Melatih kejujuran dan kecepatan berpikir","Melatih menendang bola","Melatih berenang"], a:0, e:"Permainan suit melatih kejujuran dan kecepatan berpikir."},
+ {id:"k5", k:"isian", q:"Permainan yang menggunakan raket disebut ...", v:{t:"art",k:"racket",label:"Raket"}, o:["Bulutangkis","Sepak bola","Kasti"], a:0, e:"Bulutangkis adalah permainan yang menggunakan raket."},
+ {id:"k6", k:"isian", q:"Olahraga yang dimainkan dengan menendang bola disebut ...", v:{t:"art",k:"goal",label:"Sepak bola"}, o:["Sepak bola","Bola tangan","Bulutangkis"], a:0, e:"Sepak bola adalah olahraga yang dimainkan dengan menendang bola."},
+ {id:"k7", k:"isian", q:"Nama dari gerakan menggiring bola adalah ...", v:{t:"art",k:"dribble",label:"Menggiring bola"}, o:["Dribbling","Menangkap","Memukul"], a:0, e:"Gerakan menggiring bola disebut dribbling."},
+ {id:"k8", k:"isian", q:"Contoh gerak dasar manipulatif adalah ...", v:{t:"art",k:"throw",label:"Melempar bola"}, o:["Melempar bola","Berlari","Melompat"], a:0, e:"Melempar bola adalah contoh gerak dasar manipulatif."}
+],
+aturan:[
+ {id:"s1", k:"pg", q:"Aturan permainan dibuat agar ...", v:{t:"art",k:"whistle",label:"Peluit wasit"}, o:["Permainan berjalan tertib dan adil","Permainan jadi membosankan","Supaya ada yang kalah"], a:0, e:"Aturan permainan dibuat agar permainan berjalan tertib dan adil."},
+ {id:"s2", k:"pg", q:"Sportivitas artinya ...", v:{t:"art",k:"handshake",label:"Berjabat tangan"}, o:["Bersikap jujur dan menerima hasil dengan lapang dada","Bermain curang agar menang","Mengejek teman yang kalah"], a:0, e:"Sportivitas artinya bersikap jujur dan menerima hasil menang atau kalah dengan lapang dada."},
+ {id:"s3", k:"pg", q:"Mengapa kita harus menghormati teman saat bermain?", v:{t:"art",k:"handshake",label:"Berjabat tangan"}, o:["Agar permainan menyenangkan dan rukun","Agar teman takut pada kita","Agar kita cepat menang"], a:0, e:"Menghormati teman membuat permainan menyenangkan dan rukun."},
+ {id:"s4", k:"pg", q:"Manfaat mengikuti aturan permainan adalah ...", v:{t:"art",k:"whistle",label:"Peluit wasit"}, o:["Permainan aman dan adil untuk semua","Permainan jadi kacau","Teman jadi marah"], a:0, e:"Mengikuti aturan membuat permainan aman dan adil untuk semua pemain."},
+ {id:"s5", k:"pg", q:"Bagian tubuh yang digunakan untuk melempar bola adalah ...", v:{t:"art",k:"throw",label:"Melempar bola"}, o:["Tangan","Kaki","Kepala"], a:0, e:"Bola dilempar dengan tangan."},
+ {id:"s6", k:"pg", q:"Jika tidak mengikuti aturan, akibatnya ...", v:{t:"art",k:"redcard",label:"Kartu merah"}, o:["Permainan jadi tidak tertib dan bisa bertengkar","Permainan jadi lebih seru","Semua teman senang"], a:0, e:"Tidak mengikuti aturan membuat permainan tidak tertib dan bisa menimbulkan pertengkaran."},
+ {id:"s7", k:"pg", q:"Contoh perilaku tidak sportif adalah ...", v:{t:"art",k:"redcard",label:"Kartu merah"}, o:["Curang dan mengejek teman","Memberi selamat pada pemenang","Bermain dengan jujur"], a:0, e:"Curang dan mengejek teman adalah contoh perilaku tidak sportif."},
+ {id:"s8", k:"pg", q:"Contoh perilaku sportif adalah ...", v:{t:"art",k:"handshake",label:"Berjabat tangan"}, o:["Memberi selamat dan berjabat tangan dengan pemenang","Mengejek teman yang kalah","Meninggalkan permainan saat kalah"], a:0, e:"Memberi selamat dan berjabat tangan dengan pemenang adalah perilaku sportif."},
+ {id:"s9", k:"isian", q:"Saat teman menang, kita sebaiknya ...", v:{t:"art",k:"trophy",label:"Pemenang"}, o:["Memberi selamat","Mengejeknya","Diam saja dan marah"], a:0, e:"Saat teman menang, kita sebaiknya memberi selamat kepadanya."},
+ {id:"s10", k:"isian", q:"Aturan permainan dibuat agar permainan ...", v:{t:"art",k:"whistle",label:"Peluit wasit"}, o:["Tertib dan adil","Kacau","Ada yang curang"], a:0, e:"Aturan permainan dibuat agar permainan tertib dan adil."},
+ {id:"s11", k:"uraian", q:"Jelaskan pengertian sportivitas! Pilih kalimat yang paling tepat.", v:{t:"art",k:"medal",label:"Sportivitas"}, o:["Sportivitas adalah sikap jujur, menghormati teman, dan menerima menang atau kalah dengan lapang dada","Sportivitas adalah cara bermain curang supaya selalu menang","Sportivitas adalah berteriak paling keras saat bermain"], a:0, e:"Jawaban model: Sportivitas adalah sikap jujur, menghormati teman, dan menerima menang atau kalah dengan lapang dada."},
+ {id:"s12", k:"uraian", q:"Jelaskan pengertian aturan (rules)! Pilih kalimat yang paling tepat.", v:{t:"art",k:"whistle",label:"Peluit wasit"}, o:["Aturan adalah tata cara atau ketentuan yang harus ditaati saat bermain agar permainan tertib dan adil","Aturan adalah hukuman untuk teman yang kalah","Aturan adalah lagu yang dinyanyikan sebelum bermain"], a:0, e:"Jawaban model: Aturan adalah tata cara atau ketentuan yang harus ditaati saat bermain agar permainan tertib dan adil."}
+],
+sehat:[
+ {id:"h1", k:"pg", q:"Sebelum berolahraga, sebaiknya kita ...", v:{t:"art",k:"warmup",label:"Pemanasan"}, o:["Pemanasan dulu","Langsung berlari kencang","Makan banyak"], a:0, e:"Sebelum berolahraga, sebaiknya pemanasan dulu supaya otot tidak kaget dan cedera."},
+ {id:"h2", k:"pg", q:"Minuman yang baik dikonsumsi setelah berolahraga adalah ...", v:{t:"art",k:"bottle",label:"Air putih"}, o:["Air putih","Minuman bersoda","Es teh manis"], a:0, e:"Setelah berolahraga, minuman yang baik adalah air putih."},
+ {id:"h3", k:"pg", q:"Pakaian yang dipakai saat olahraga sebaiknya ...", v:{t:"art",k:"clothes",label:"Baju olahraga"}, o:["Baju olahraga dan sepatu yang nyaman","Baju pesta dan sepatu hak","Seragam sekolah lengkap"], a:0, e:"Saat olahraga, pakailah baju olahraga dan sepatu yang nyaman supaya bebas bergerak."},
+ {id:"h4", k:"isian", q:"Sebelum melakukan olahraga, kita harus melakukan ...", v:{t:"art",k:"warmup",label:"Pemanasan"}, o:["Pemanasan","Pendinginan","Tidur siang"], a:0, e:"Sebelum melakukan olahraga, kita harus melakukan pemanasan."}
+],
+ujian:[
+ {id:"u1", k:"isian", q:"Menangkap bola dilakukan dengan bagian tubuh ...", v:{t:"art",k:"catch",label:"Menangkap bola"}, o:["Tangan","Kaki","Kepala"], a:0, e:"Bola ditangkap dengan tangan."},
+ {id:"u2", k:"isian", q:"Saat melempar bola, pandangan kita mengarah ke ...", v:{t:"art2",k1:"throw",k2:"target",l1:"Melempar",l2:"Sasaran"}, o:["Sasaran","Lantai","Langit"], a:0, e:"Saat melempar bola, pandangan mengarah ke sasaran."},
+ {id:"u3", k:"isian", q:"Dalam permainan sepak bola, yang boleh menangkap bola adalah ...", v:{t:"art",k:"keeper",label:"Kiper menangkap bola"}, o:["Kiper (penjaga gawang)","Semua pemain","Penonton"], a:0, e:"Dalam sepak bola, hanya kiper atau penjaga gawang yang boleh menangkap bola dengan tangan."},
+ {id:"u4", k:"uraian", q:"Jelaskan gerak manipulatif! Pilih kalimat yang paling tepat.", v:{t:"art",k:"throw",label:"Melempar bola"}, o:["Gerak manipulatif adalah gerakan yang dilakukan dengan menggunakan alat, seperti melempar, menangkap, memukul, menendang, dan menggiring bola","Gerak manipulatif adalah gerakan berpindah tempat tanpa alat","Gerak manipulatif adalah gerakan diam di tempat"], a:0, e:"Jawaban model: Gerak manipulatif adalah gerakan yang dilakukan dengan menggunakan alat, seperti melempar, menangkap, memukul, menendang, dan menggiring bola."},
+ {id:"u5", k:"uraian", q:"Sebutkan contoh-contoh gerak manipulatif! Pilih jawaban yang paling tepat.", v:{t:"art2",k1:"kasti",k2:"racket",l1:"Kasti",l2:"Raket"}, o:["Melempar, menangkap, memukul, menendang, dan menggiring bola","Berlari, melompat, dan berjalan","Duduk, tidur, dan diam"], a:0, e:"Jawaban model: Contoh gerak manipulatif adalah melempar, menangkap, memukul, menendang, dan menggiring bola."},
+ {id:"u6", k:"uraian", q:"Sebutkan contoh-contoh kombinasi gerak dasar! Pilih jawaban yang paling tepat.", v:{t:"art",k:"runthrow",label:"Berlari lalu melempar"}, o:["Berlari sambil menggiring bola, dan melompat lalu menangkap bola","Duduk sambil membaca buku","Berdiri diam di tempat"], a:0, e:"Jawaban model: Contoh kombinasi gerak dasar adalah berlari sambil menggiring bola, dan melompat lalu menangkap bola."}
+]};
+const LEARN=[
+ {k:"throw", name:"Gerak Manipulatif", ciri:"Gerak dengan alat: melempar, menangkap, memukul, menendang, menggiring bola", contoh:"Melempar bola, menangkap bola, memukul bola dengan raket, menendang bola"},
+ {k:"runthrow", name:"Kombinasi Gerak", ciri:"Gabungan dua gerak dasar atau lebih", contoh:"Berlari lalu melempar bola; melompat lalu menangkap bola"},
+ {k:"goal", name:"Sepak Bola", ciri:"Menendang dan menggiring bola; hanya kiper yang boleh menangkap bola", contoh:"Bola sepak, gawang, kiper"},
+ {k:"handball", name:"Bola Tangan", ciri:"Melempar dan menangkap bola dengan tangan", contoh:"Bola tangan, kerja sama tim"},
+ {k:"suit", name:"Suit Game", ciri:"Gunting, batu, kertas — melatih kejujuran dan kecepatan berpikir", contoh:"Suit dengan teman sebelum bermain"},
+ {k:"whistle", name:"Aturan Permainan", ciri:"Tata cara yang harus ditaati agar permainan tertib dan adil", contoh:"Dengarkan peluit wasit, ikuti aturan main"},
+ {k:"handshake", name:"Sportivitas", ciri:"Jujur, menghormati teman, menerima menang atau kalah dengan lapang dada", contoh:"Memberi selamat dan berjabat tangan dengan pemenang"},
+ {k:"warmup", name:"Sehat Berolahraga", ciri:"Pemanasan dulu, minum air putih, pakai baju olahraga dan sepatu nyaman", contoh:"Pemanasan, air putih, baju olahraga"}
+];
+
+</script>
+<script>
+/* ===== Logika game/* ===== Logika game ===== */
+const app=document.getElementById("app");
+const BEST_KEY="gpjok2_best_v1";
+function getBest(){try{return JSON.parse(localStorage.getItem(BEST_KEY)||"{}");}catch(e){return {};}}
+function setBest(level,score){const b=getBest(); if(score>(b[level]||0)){b[level]=score; localStorage.setItem(BEST_KEY,JSON.stringify(b));}}
+let state={level:null, qs:[], idx:0, score:0, streak:0, bestStreak:0, answered:false};
+function shuffle(a){a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* --- bunyi (WebAudio, tanpa file eksternal) --- */
+let AC=null;
+function beep(f,dur,type,when){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(),g=AC.createGain(); o.type=type||"sine"; o.frequency.value=f; g.gain.setValueAtTime(.12,AC.currentTime+when); g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+when+dur); o.connect(g); g.connect(AC.destination); o.start(AC.currentTime+when); o.stop(AC.currentTime+when+dur);}catch(e){}}
+function sndOk(){beep(880,.14,"sine",0); beep(1318,.2,"sine",.12);}
+function sndNo(){beep(220,.22,"sawtooth",0); beep(160,.28,"sawtooth",.1);}
+function confetti(){const c=document.getElementById("confetti"); const colors=["#ff8a00","#1d9e57","#1f6fd6","#d63a8f","#ffc531"]; for(let i=0;i<50;i++){const el=document.createElement("i"); el.style.left=Math.random()*100+"vw"; el.style.background=colors[i%colors.length]; el.style.animationDuration=(1.8+Math.random()*1.6)+"s"; el.style.animationDelay=(Math.random()*.5)+"s"; c.appendChild(el); setTimeout(()=>el.remove(),4200);}}
+/* --- render visual soal --- */
+function visualHTML(v){
+  if(!v) return "";
+  if(v.t==="art") return '<div class="qvisual">'+art(v.k)+(v.label?'<span class="qlabel">'+esc(v.label)+'</span>':"")+'</div>';
+  if(v.t==="art2") return '<div class="qvisual"><div class="srow" style="display:flex;gap:18px">'+art(v.k1)+art(v.k2)+'</div><span class="qlabel">'+esc(v.l1)+' &nbsp;•&nbsp; '+esc(v.l2)+'</span></div>';
+  if(v.t==="sceneV"){
+    return '<div class="qvisual"><div class="scene"><div>'+art(v.top)+'</div><div class="cap">'+esc(v.topL)+'</div><div class="arrow">⬆</div><div>'+art(v.bot)+'</div><div class="cap">'+esc(v.botL)+'</div></div></div>';
+  }
+  if(v.t==="sceneH"){
+    return '<div class="qvisual"><div class="scene"><div class="srow"><div style="text-align:center">'+art(v.left)+'<div class="cap">'+esc(v.leftL)+'</div></div><div class="arrow">↔</div><div style="text-align:center">'+art(v.right)+'<div class="cap">'+esc(v.rightL)+'</div></div></div><span class="qlabel">Dilihat dari posisi pembaca</span></div></div>';
+  }
+  return "";
+}
+/* --- layar beranda --- */
+function showHome(){
+  const best=getBest();
+  let h='<div class="card"><h2>Halo, Petualang Kecil! 👋</h2><p class="sub">Pilih level, jawab soalnya, kumpulkan bintang. Si Garuda akan membantumu kalau salah.</p><div class="row"><button class="btn blue" id="btnLearn" type="button">📖 Belajar Dulu</button><button class="btn ghost" id="btnAch" type="button">🏆 Prestasiku</button></div></div>';
+  LEVELS.forEach(l=>{
+    const n=l.id==="ujian"?12:Q[l.id].length;
+    const b=best[l.id];
+    h+='<button class="level" data-lv="'+l.id+'" type="button"><span class="ico" style="background:'+l.color+'">'+l.icon+'</span><span><b>'+esc(l.name)+'</b><span>'+esc(l.desc)+' • '+n+' soal</span></span><span class="best">'+(b!=null?"Skor terbaik<b>"+b+"</b>":"Belum main")+'</span></button>';
+  });
+  h+='<div class="card"><h2>Cara main</h2><p class="sub">1) Baca soal dan perhatikan gambarnya.<br>2) Pilih jawaban yang benar — jawabannya hanya kata, jadi harus diingat, bukan ditebak dari gambar.<br>3) Jawaban benar dapat 10 poin. Jawaban benar beruntun bikin api menyala!</p></div>';
+  app.innerHTML=h;
+  document.getElementById("btnLearn").onclick=showLearn;
+  document.getElementById("btnAch").onclick=showAch;
+  app.querySelectorAll(".level").forEach(b=>b.onclick=()=>startLevel(b.dataset.lv));
+}
+function showLearn(){
+  let h='<div class="card"><h2>📖 Belajar Dulu</h2><p class="sub">Ketuk kartu untuk membaliknya dan melihat ciri-cirinya.</p>';
+  LEARN.forEach((c,i)=>{
+    h+='<div class="flip" id="flip'+i+'"><div class="flip-in"><div class="face">'+art(c.k)+'<b>'+esc(c.name)+'</b><small>Ketuk untuk membalik</small></div><div class="face back"><b>'+esc(c.name)+'</b><p style="margin:6px 0">Ciri: '+esc(c.ciri)+'.</p><p style="margin:0">Contoh benda: '+esc(c.contoh)+'.</p></div></div></div>';
+  });
+  h+='<button class="btn" id="backHome" type="button" style="margin-top:14px">Mulai Main ▶</button></div>';
+  app.innerHTML=h;
+  LEARN.forEach((c,i)=>{document.getElementById("flip"+i).onclick=e=>e.currentTarget.classList.toggle("flipped");});
+  document.getElementById("backHome").onclick=showHome;
+}
+function showAch(){
+  const best=getBest();
+  let h='<div class="card"><h2>🏆 Prestasiku</h2><p class="sub">Skor terbaikmu di tiap level (tersimpan di HP ini).</p>';
+  LEVELS.forEach(l=>{const b=best[l.id]; const n=l.id==="ujian"?12:Q[l.id].length; h+='<p style="margin:8px 0"><b>'+esc(l.name)+'</b> — '+(b!=null?b+" / "+(n*10)+" poin":"belum dimainkan")+'</p>';});
+  h+='<button class="btn" id="backHome2" type="button" style="margin-top:10px">Kembali</button></div>';
+  app.innerHTML=h;
+  document.getElementById("backHome2").onclick=showHome;
+}
+/* --- bermain --- */
+function startLevel(lv){
+  let qs;
+  if(lv==="ujian"){
+    const pool=[].concat(Q.manip,Q.kombi,Q.aturan,Q.sehat);
+    qs=Q.ujian.concat(shuffle(pool).slice(0,6));
+  } else qs=Q[lv].slice();
+  state={level:lv, qs:qs, idx:0, score:0, streak:0, bestStreak:0, answered:false};
+  renderQ();
+}
+function renderQ(){
+  const lv=LEVELS.find(l=>l.id===state.level);
+  const q=state.qs[state.idx];
+  const total=state.qs.length;
+  const pct=Math.round(state.idx/total*100);
+  let h='<div class="topbar"><button class="iconbtn" id="btnExit" type="button" aria-label="Keluar">✕</button><div class="progress"><i style="width:'+pct+'%"></i></div><span class="pill">'+(state.idx+1)+'/'+total+'</span></div>';
+  h+='<div class="scorebar"><span class="chip">'+lv.icon+' '+esc(lv.name)+'</span>'+(state.streak>=2?'<span class="chip streak">🔥 '+state.streak+' beruntun!</span>':"")+'<span class="chip" style="margin-left:auto">⭐ Skor '+state.score+'</span></div>';
+  h+='<div class="card"><div class="qtext">'+esc(q.q)+'</div>'+(q.k==="isian"?'<p class="qhint">✏️ Isian — pilih kata yang tepat untuk melengkapi kalimat!</p>':q.k==="uraian"?'<p class="qhint">💬 Uraian — pilih kalimat yang paling tepat!</p>':"")+visualHTML(q.v);
+  h+='<div id="opts">';
+  q.o.forEach((opt,i)=>{h+='<button class="opt" data-i="'+i+'" type="button"><span class="huruf">'+String.fromCharCode(65+i)+'</span><span>'+esc(opt)+'</span></button>';});
+  h+='</div><div id="fb"></div></div>';
+  app.innerHTML=h;
+  document.getElementById("btnExit").onclick=()=>{if(confirm("Keluar dari level ini?")) showHome();};
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  if(state.answered) return;
+  state.answered=true;
+  const q=state.qs[state.idx];
+  const ok=i===q.a;
+  const btns=[...app.querySelectorAll(".opt")];
+  btns.forEach((b,bi)=>{
+    b.disabled=true;
+    if(bi===q.a) b.classList.add("correct");
+    else if(bi===i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  if(ok){state.score+=10; state.streak++; state.bestStreak=Math.max(state.bestStreak,state.streak); sndOk();}
+  else{state.streak=0; sndNo();}
+  const last=state.idx===state.qs.length-1;
+  document.getElementById("fb").innerHTML='<div class="feedback '+(ok?"ok":"no")+'"><b>'+(ok?"Hebat! +10 ⭐":"Belum tepat")+'</b><p>'+esc(q.e)+'</p><button class="btn '+(ok?"green":"")+'" id="btnNext" type="button" style="margin-top:12px">'+(last?"Lihat Hasil 🏆":"Lanjut ▶")+'</button></div>';
+  document.getElementById("btnNext").onclick=()=>{
+    if(last) showResult(); else {state.idx++; state.answered=false; renderQ();}
+  };
+  const nb=document.getElementById("btnNext");
+  if(nb && nb.scrollIntoView) nb.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function showResult(){
+  const lv=LEVELS.find(l=>l.id===state.level);
+  const total=state.qs.length*10;
+  const pct=state.score/total;
+  const stars=pct>=0.9?3:pct>=0.6?2:pct>0?1:0;
+  setBest(state.level,state.score);
+  if(stars===3) confetti();
+  let h='<div class="card result"><div style="font-size:52px">🦅</div><h2>Selesai! Level '+esc(lv.name)+'</h2><div class="stars">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</div><div class="bigscore">'+state.score+' / '+total+'</div><p class="sub">Jawaban benar beruntun terbanyak: '+state.bestStreak+'<br>'+(stars===3?"Sempurna! Kamu bintang PJOK!":stars===2?"Hebat! Sedikit lagi sempurna.":stars===1?"Bagus! Ayo latihan lagi.":"Jangan menyerah, coba lagi ya!")+'</p><button class="btn green" id="btnAgain" type="button">Main Lagi 🔄</button><button class="btn" id="btnHome3" type="button" style="margin-top:10px">Pilih Level Lain</button></div>';
+  app.innerHTML=h;
+  document.getElementById("btnAgain").onclick=()=>startLevel(state.level);
+  document.getElementById("btnHome3").onclick=showHome;
+}
+/* --- pembaruan (cek rilis GitHub, gagal = diam-diam offline) --- */
+async function checkUpdate(manual){
+  const st=document.getElementById("updStatus");
+  try{
+    const r=await fetch("https://api.github.com/repos/"+REPO+"/releases/latest");
+    if(!r.ok) throw new Error("http "+r.status);
+    const j=await r.json();
+    const latest=String(j.tag_name||"").replace(/^v/,"");
+    const el=document.getElementById("updateBanner");
+    if(latest && latest!==APP_VERSION){
+      el.classList.remove("hidden");
+      el.innerHTML="Versi baru tersedia: v"+esc(latest)+" — unduh APK terbaru di halaman Rilis GitHub.";
+      if(st) st.textContent="Versi baru: v"+latest;
+    } else if(manual && st){ st.textContent="Sudah versi terbaru (v"+APP_VERSION+")."; }
+  }catch(e){ if(manual && st) st.textContent="Tidak bisa memeriksa (perlu internet)."; }
+}
+document.getElementById("checkUpdate").onclick=()=>checkUpdate(true);
+showHome();
+checkUpdate(false);
+</script>
+</body>
+</html>
